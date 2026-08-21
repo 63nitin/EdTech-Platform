@@ -36,7 +36,7 @@ export function LogoUploader({
         <div>
           <h3 className="font-semibold text-foreground">Institute Logo</h3>
           <p className="text-xs text-muted-foreground">
-            Shown as your institute's brand icon
+            Shown as your institute&apos;s brand icon
           </p>
         </div>
       </div>

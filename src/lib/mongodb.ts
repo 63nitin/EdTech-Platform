@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { any } from "zod";
 
 const MONGODB_URI = process.env.MONGODB_URI;
 

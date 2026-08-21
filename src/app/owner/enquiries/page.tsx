@@ -6,6 +6,17 @@ import { formatDistanceToNow } from "date-fns";
 import { MessageSquare, Mail, Phone, Building2, Calendar, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
+interface EnquiryItem {
+  _id: { toString(): string };
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  status: "NEW" | "CONTACTED" | "CLOSED";
+  createdAt: string;
+  institute?: { name: string };
+}
+
 export default async function OwnerEnquiriesPage() {
   const session = await requireRole(["OWNER", "ADMIN"]);
 
@@ -36,7 +47,7 @@ export default async function OwnerEnquiriesPage() {
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {enquiries.map((enquiry: any) => (
+          {enquiries.map((enquiry: EnquiryItem) => (
             <div key={enquiry._id.toString()} className="flex flex-col rounded-xl border bg-card shadow-sm overflow-hidden">
               <div className="border-b bg-muted/40 p-4">
                 <div className="flex items-center justify-between">

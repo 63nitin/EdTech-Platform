@@ -1,5 +1,5 @@
 import { requireAuth } from "@/lib/permissions";
-import { User, Mail, Shield, Calendar, Globe } from "lucide-react";
+import { User, Mail, Shield, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata = {

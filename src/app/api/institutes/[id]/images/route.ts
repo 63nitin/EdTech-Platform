@@ -6,11 +6,14 @@ import { deleteCloudinaryImage } from "@/lib/cloudinary";
 
 const MAX_GALLERY_IMAGES = 10;
 
-type Params = { params: Promise<{ id: string }> };
+export const dynamic = "force-dynamic";
 
 // ── PATCH — Save uploaded image URL to MongoDB ────────────────────────────────
 
-export async function PATCH(req: NextRequest, { params }: Params) {
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const session = await auth();
     if (!session?.user) {
@@ -89,7 +92,10 @@ export async function PATCH(req: NextRequest, { params }: Params) {
 
 // ── DELETE — Remove image from Cloudinary + MongoDB ───────────────────────────
 
-export async function DELETE(req: NextRequest, { params }: Params) {
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const session = await auth();
     if (!session?.user) {

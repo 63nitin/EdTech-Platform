@@ -17,7 +17,7 @@ export default function ComparePage() {
         </div>
         <h1 className="mt-6 text-3xl font-bold tracking-tight">Compare Institutes</h1>
         <p className="mt-2 text-muted-foreground max-w-md">
-          You haven't selected any institutes to compare yet. Browse our directory and click the compare icon on any institute card.
+          You haven&apos;t selected any institutes to compare yet. Browse our directory and click the compare icon on any institute card.
         </p>
         <Link href="/institutes" className="mt-8">
           <Button size="lg">Browse Institutes</Button>

@@ -10,6 +10,25 @@ export const metadata = {
   description: "View all the institutes you have saved.",
 };
 
+interface BookmarkWithInstitute {
+  _id: { toString(): string };
+  institute: {
+    _id: { toString(): string };
+    name: string;
+    slug: string;
+    description: string;
+    category: string;
+    city: string;
+    state: string;
+    address?: string;
+    images?: string[];
+    rating?: number;
+    totalReviews?: number;
+    startingFee?: number;
+    isVerified?: boolean;
+  };
+}
+
 export default async function BookmarksPage() {
   await requireAuth();
 
@@ -48,7 +67,7 @@ export default async function BookmarksPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {bookmarks.map((bookmark: any) => {
+          {bookmarks.map((bookmark: BookmarkWithInstitute) => {
             const institute = bookmark.institute;
             const cardData = {
               id: institute._id.toString(),

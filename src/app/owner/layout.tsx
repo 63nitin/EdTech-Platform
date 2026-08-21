@@ -2,8 +2,6 @@ import { requireRole } from "@/lib/permissions";
 import { redirect } from "next/navigation";
 import { OwnerSidebar } from "@/components/owner/owner-sidebar";
 import { OwnerMobileNav } from "@/components/owner/owner-mobile-nav";
-import { auth } from "@/auth";
-import { LogOut } from "lucide-react";
 import { LogoutButton } from "@/components/auth/logout-button";
 
 export default async function OwnerLayout({
