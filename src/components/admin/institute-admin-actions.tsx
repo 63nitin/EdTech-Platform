@@ -114,6 +114,16 @@ export function InstituteAdminActions({
           </Button>
 
           <Button
+            variant="secondary"
+            onClick={handleVerify}
+            disabled={loading !== null}
+          >
+            {loading === "verify"
+              ? "Verifying..."
+              : "Verify & Approve"}
+          </Button>
+
+          <Button
             variant="destructive"
             onClick={handleReject}
             disabled={loading !== null}

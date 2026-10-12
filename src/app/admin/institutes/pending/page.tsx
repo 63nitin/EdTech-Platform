@@ -42,11 +42,19 @@ export default async function PendingInstitutesPage() {
           </p>
         </div>
 
-        <Link href="/admin/institutes">
-          <Button variant="outline">
-            View All
-          </Button>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/admin/verification">
+            <Button variant="outline">
+              Verification Requests
+            </Button>
+          </Link>
+
+          <Link href="/admin/institutes">
+            <Button variant="outline">
+              View All
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {institutes.length === 0 ? (

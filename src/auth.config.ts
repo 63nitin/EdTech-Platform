@@ -18,7 +18,11 @@ export const authConfig = {
 
       // Owner routes
       if (pathname.startsWith("/owner")) {
-        return role === "OWNER";
+        // Allow public access to register new institute without login
+        if (pathname === "/owner/institutes/new") {
+          return true;
+        }
+        return role === "OWNER" || role === "ADMIN";
       }
 
       // Admin routes

@@ -37,6 +37,7 @@ export async function approveInstitute(
     revalidatePath("/admin");
     revalidatePath("/admin/institutes");
     revalidatePath("/admin/institutes/pending");
+    revalidatePath("/admin/verification");
 
     return {
       success: true,

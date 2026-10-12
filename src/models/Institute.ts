@@ -238,7 +238,6 @@ InstituteSchema.index({
 
 // Single-field indexes kept for flexibility
 InstituteSchema.index({ city: 1, category: 1 });
-InstituteSchema.index({ status: 1 });
 InstituteSchema.index({ name: 1 });
 
 if (mongoose.models.Institute) {

@@ -30,23 +30,17 @@ export async function verifyInstitute(
       };
     }
 
-    // Only approved institutes can be verified
-    if (institute.status !== "APPROVED") {
-      return {
-        success: false,
-        message:
-          "Only approved institutes can be verified",
-      };
-    }
-
+    // When verifying, ensure the institute is approved as well
+    institute.status = "APPROVED";
     institute.isVerified = true;
-
     institute.verifiedAt = new Date();
 
     await institute.save();
 
     revalidatePath("/admin");
     revalidatePath("/admin/institutes");
+    revalidatePath("/admin/institutes/pending");
+    revalidatePath("/admin/verification");
 
     return {
       success: true,

@@ -9,6 +9,8 @@ import {
   MessageSquare,
   User,
   GraduationCap,
+  ShieldCheck,
+  Building2,
 } from "lucide-react";
 
 const navItems = [
@@ -19,13 +21,20 @@ const navItems = [
   { label: "Profile", href: "/dashboard/profile", icon: User },
 ];
 
-export function DashboardSidebar() {
+type DashboardSidebarProps = {
+  role?: string;
+};
+
+export function DashboardSidebar({ role }: DashboardSidebarProps) {
   const pathname = usePathname();
 
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === "/dashboard";
     return pathname.startsWith(href);
   };
+
+  const isAdmin = role === "ADMIN";
+  const isOwner = role === "OWNER" || role === "ADMIN";
 
   return (
     <aside className="flex w-64 flex-shrink-0 flex-col border-r bg-card/50">
@@ -36,12 +45,18 @@ export function DashboardSidebar() {
         </div>
         <div>
           <p className="text-sm font-bold leading-tight">EduStay</p>
-          <p className="text-[11px] text-muted-foreground">Student Panel</p>
+          <p className="text-[11px] text-muted-foreground">
+            {isAdmin ? "Admin Panel" : isOwner ? "Owner Panel" : "Student Panel"}
+          </p>
         </div>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 space-y-1 px-3 py-4">
+      <nav className="flex-1 space-y-1 px-3 py-4 overflow-y-auto">
+        <p className="px-3 pb-2 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+          Student Portal
+        </p>
+
         {navItems.map((item) => {
           const active = isActive(item.href);
           return (
@@ -59,6 +74,72 @@ export function DashboardSidebar() {
             </Link>
           );
         })}
+
+        {/* Admin Navigation Section */}
+        {isAdmin && (
+          <div className="pt-4 mt-4 border-t">
+            <p className="px-3 pb-2 text-[10px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+              Admin & Verification
+            </p>
+            <div className="space-y-1">
+              <Link
+                href="/admin/verification"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all duration-150 ${
+                  pathname.startsWith("/admin/verification")
+                    ? "bg-amber-600 text-white shadow-sm"
+                    : "text-amber-700 dark:text-amber-300 hover:bg-amber-500/10"
+                }`}
+              >
+                <ShieldCheck className="h-4 w-4 flex-shrink-0 text-amber-500" />
+                Institute Verification
+              </Link>
+
+              <Link
+                href="/admin"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
+                  pathname === "/admin"
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                <LayoutDashboard className="h-4 w-4 flex-shrink-0" />
+                Admin Dashboard
+              </Link>
+
+              <Link
+                href="/admin/institutes"
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
+                  pathname.startsWith("/admin/institutes") && !pathname.startsWith("/admin/institutes/verification")
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                <Building2 className="h-4 w-4 flex-shrink-0" />
+                Manage Institutes
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Owner Management Section */}
+        {isOwner && !isAdmin && (
+          <div className="pt-4 mt-4 border-t">
+            <p className="px-3 pb-2 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+              Owner Portal
+            </p>
+            <Link
+              href="/owner"
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
+                pathname.startsWith("/owner")
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Building2 className="h-4 w-4 flex-shrink-0" />
+              Owner Panel
+            </Link>
+          </div>
+        )}
       </nav>
 
       {/* Footer */}

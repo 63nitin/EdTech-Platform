@@ -112,19 +112,26 @@ export function InstituteForm({
       setLoading(true);
       setServerError("");
 
-      const result = isEditing
-        ? await updateInstitute(
-            institute!.id,
-            data
-          )
-        : await createInstitute(data);
-
-      if (!result.success) {
-        setServerError(result.message);
-        return;
+      if (isEditing) {
+        const result = await updateInstitute(institute!.id, data);
+        if (!result.success) {
+          setServerError(result.message);
+          return;
+        }
+        router.push("/owner");
+      } else {
+        const result = await createInstitute(data);
+        if (!result.success) {
+          setServerError(result.message);
+          return;
+        }
+        alert("Institute submitted successfully! Your listing has been received and is pending verification.");
+        if (result.slug) {
+          router.push(`/institutes/${result.slug}`);
+        } else {
+          router.push("/institutes");
+        }
       }
-
-      router.push("/owner");
 
       router.refresh();
     } catch {
